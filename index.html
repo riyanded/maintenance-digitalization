@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maintenance Pro - Vercel Mobile App</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background-color: #f8fafc;
+      }
+      /* Hide scrollbars for crisp native app feel */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+  </head>
+  <body class="flex justify-center items-center min-h-screen sm:py-6">
+    <!-- Mobile Device Simulator Container -->
+    <div
+      class="w-full max-w-md h-[844px] bg-white sm:rounded-[40px] shadow-2xl flex flex-col relative overflow-hidden border border-slate-100 sm:border-[8px] sm:border-slate-900"
+    >
+      <!-- Status Bar Mimic -->
+      <div
+        class="bg-gradient-to-r from-blue-600 to-indigo-600 px-6 pt-3 pb-1 flex justify-between items-center text-white text-xs z-30"
+      >
+        <span class="font-medium">02:07</span>
+        <div class="flex items-center gap-1.5 opacity-90">
+          <i class="fa-solid fa-wifi"></i>
+          <span class="text-[10px] font-bold">4G</span>
+          <i class="fa-solid fa-battery-three-quarters text-sm"></i>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE CONTENT -->
+      <div
+        id="main-content"
+        class="flex-1 overflow-y-auto no-scrollbar pb-24 bg-[#f8fafc]"
+      >
+        <!-- HOME VIEW -->
+        <div id="view-home" class="tab-view">
+          <!-- Blue Gradient Header Card -->
+          <div
+            class="bg-gradient-to-b from-blue-600 to-indigo-700 text-white px-6 pt-6 pb-14 rounded-b-[32px] shadow-md relative"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <div class="flex items-center gap-3">
+                <div
+                  class="w-11 h-11 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-lg font-bold"
+                >
+                  R
+                </div>
+                <div>
+                  <p class="text-xs text-blue-200">Assalamu'alaikum,</p>
+                  <p class="font-semibold text-base flex items-center gap-1">
+                    Riyande <span class="animate-pulse">👋</span>
+                  </p>
+                </div>
+              </div>
+              <button
+                onclick="resetData()"
+                class="w-9 h-9 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all active:scale-95"
+              >
+                <i class="fa-solid fa-rotate text-sm text-blue-100"></i>
+              </button>
+            </div>
+
+            <div class="mb-2">
+              <p
+                class="text-xs text-blue-200 font-medium tracking-wide uppercase"
+              >
+                Total Saldo Aktif
+              </p>
+              <h2 class="text-3xl font-bold tracking-tight" id="home-saldo">
+                Rp 195.185
+              </h2>
+            </div>
+          </div>
+
+          <!-- Log Aktivitas Card Layout -->
+          <div class="px-4 -mt-8 relative z-10">
+            <div
+              class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
+            >
+              <div
+                class="flex justify-between items-center p-4 border-b border-slate-50 bg-slate-50/50"
+              >
+                <div class="flex items-center gap-2">
+                  <i class="fa-solid fa-chart-simple text-blue-600 text-sm"></i>
+                  <h3 class="font-bold text-slate-800 text-sm">
+                    Rekap Pengeluaran Juni
+                  </h3>
+                </div>
+                <span
+                  class="text-xs font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full"
+                  id="home-total-rekap"
+                  >Rp 9.538.656</span
+                >
+              </div>
+              <div class="divide-y divide-slate-100" id="home-activity-list">
+                <!-- Injected dynamically via JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITY VIEW -->
+        <div id="view-activity" class="tab-view hidden p-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div
+              class="w-8 h-8 rounded-lg bg-teal-500 text-white flex items-center justify-center shadow-sm"
+            >
+              <i class="fa-solid fa-clipboard-check text-sm"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">
+              Verifikasi Activity
+            </h2>
+          </div>
+          <div
+            class="bg-white p-6 rounded-2xl shadow-sm text-center border border-slate-100 mt-10"
+          >
+            <i
+              class="fa-solid fa-person-digging text-5xl text-slate-300 mb-4 block"
+            ></i>
+            <h3 class="font-bold text-slate-700 mb-1">Tahap Pengembangan</h3>
+            <p class="text-xs text-slate-500 font-medium">
+              Halaman verifikasi Teknisi (mengisi Item, Harga, dan Status) akan
+              ditampilkan di sini.
+            </p>
+          </div>
+        </div>
+
+        <!-- ASET VIEW -->
+        <div id="view-aset" class="tab-view hidden p-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div
+              class="w-8 h-8 rounded-lg bg-blue-500 text-white flex items-center justify-center shadow-sm"
+            >
+              <i class="fa-solid fa-layer-group text-sm"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">
+              Daftar Inventaris Aset
+            </h2>
+          </div>
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
+          >
+            <div
+              class="p-3 bg-slate-50 text-xs font-bold text-slate-500 grid grid-cols-12 gap-1 border-b border-slate-100"
+            >
+              <span class="col-span-3">ID ASSET</span>
+              <span class="col-span-5">NAMA ASSET</span>
+              <span class="col-span-4">LOKASI</span>
+            </div>
+            <div class="divide-y divide-slate-100 text-sm" id="aset-table-list">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TEKNISI VIEW -->
+        <div id="view-teknisi" class="tab-view hidden p-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div
+              class="w-8 h-8 rounded-lg bg-purple-500 text-white flex items-center justify-center shadow-sm"
+            >
+              <i class="fa-solid fa-user-gear text-sm"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">Database Teknisi</h2>
+          </div>
+          <div
+            class="bg-white p-6 rounded-2xl shadow-sm text-center border border-slate-100 mt-10"
+          >
+            <i class="fa-solid fa-code text-5xl text-slate-300 mb-4 block"></i>
+            <h3 class="font-bold text-slate-700 mb-1">Coming Soon</h3>
+            <p class="text-xs text-slate-500 font-medium">
+              Daftar kontak dan performa teknisi akan ditambahkan di halaman
+              ini.
+            </p>
+          </div>
+        </div>
+
+        <!-- NEED FU VIEW -->
+        <div id="view-needfu" class="tab-view hidden p-4">
+          <div class="flex justify-between items-center mb-4">
+            <div class="flex items-center gap-2.5">
+              <div
+                class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-sm"
+              >
+                <i class="fa-solid fa-triangle-exclamation text-sm"></i>
+              </div>
+              <h2 class="text-xl font-bold text-slate-800">Need Follow Up</h2>
+            </div>
+            <span
+              class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full"
+              id="fu-badge-count"
+              >2 Task</span
+            >
+          </div>
+          <div class="flex flex-col gap-3" id="fu-card-list">
+            <!-- Injected via JS -->
+          </div>
+        </div>
+
+        <!-- RIWAYAT VIEW -->
+        <div id="view-riwayat" class="tab-view hidden p-4">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div
+              class="w-8 h-8 rounded-lg bg-indigo-500 text-white flex items-center justify-center shadow-sm"
+            >
+              <i class="fa-solid fa-clock-rotate-left text-sm"></i>
+            </div>
+            <h2 class="text-xl font-bold text-slate-800">
+              Filter Riwayat Aktivitas
+            </h2>
+          </div>
+          <div
+            class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 mb-4 flex flex-col gap-2"
+          >
+            <label
+              class="text-xs font-bold text-slate-500 uppercase tracking-wider"
+              >Pilih Tanggal</label
+            >
+            <div class="relative">
+              <input
+                type="date"
+                id="filter-date-input"
+                onchange="filterRiwayatByDate()"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-700 font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+              />
+            </div>
+          </div>
+          <div
+            class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden"
+          >
+            <div
+              class="p-4 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center"
+            >
+              <span
+                class="text-xs font-bold text-slate-500 uppercase tracking-wider"
+                >Hasil Aktivitas</span
+              >
+              <span class="text-xs font-bold text-slate-600" id="riwayat-count"
+                >0 Ditemukan</span
+              >
+            </div>
+            <div class="divide-y divide-slate-100" id="riwayat-activity-list">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLOATING PLUS MODAL (ADD ACTIVITY FORM) -->
+      <div
+        id="add-modal"
+        class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex justify-center items-end sm:items-center p-0 sm:p-4 animate-fade-in"
+      >
+        <div
+          class="bg-white w-full max-w-md rounded-t-[32px] sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all transform translate-y-0"
+        >
+          <div
+            class="px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex justify-between items-center"
+          >
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-square-plus text-lg"></i>
+              <h3 class="font-bold text-base">Tambah Aktivitas Baru</h3>
+            </div>
+            <button
+              onclick="toggleModal(false)"
+              class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-all"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <form
+            id="activity-form"
+            onsubmit="handleFormSubmit(event)"
+            class="p-6 overflow-y-auto space-y-4 no-scrollbar"
+          >
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                >Tanggal & Waktu Aktivitas</label
+              >
+              <input
+                type="datetime-local"
+                id="form-date"
+                required
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                >Pilih Aset</label
+              >
+              <select
+                id="form-asset-select"
+                onchange="handleAssetSelectChange()"
+                required
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="" disabled selected>
+                  -- Pilih Aset Dari List --
+                </option>
+                <!-- Injected dynamically -->
+              </select>
+            </div>
+
+            <div
+              class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 space-y-3"
+            >
+              <div
+                class="text-[11px] font-bold text-blue-600 uppercase tracking-wider mb-1 flex items-center gap-1"
+              >
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Terisi Otomatis
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label
+                    class="block text-[10px] font-bold text-slate-500 uppercase mb-1"
+                    >ID Asset</label
+                  >
+                  <input
+                    type="text"
+                    id="form-id-asset"
+                    readonly
+                    placeholder="Otomatis"
+                    class="w-full bg-slate-200/70 border border-slate-200 text-slate-600 font-bold rounded-lg px-3 py-1.5 text-xs focus:outline-none cursor-not-allowed"
+                  />
+                </div>
+                <div>
+                  <label
+                    class="block text-[10px] font-bold text-slate-500 uppercase mb-1"
+                    >Lokasi Asset</label
+                  >
+                  <input
+                    type="text"
+                    id="form-lokasi-asset"
+                    readonly
+                    placeholder="Otomatis"
+                    class="w-full bg-slate-200/70 border border-slate-200 text-slate-600 font-medium rounded-lg px-3 py-1.5 text-xs focus:outline-none cursor-not-allowed"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  class="block text-[10px] font-bold text-slate-500 uppercase mb-1"
+                  >Nama Asset</label
+                >
+                <input
+                  type="text"
+                  id="form-nama-asset"
+                  readonly
+                  placeholder="Otomatis"
+                  class="w-full bg-slate-200/70 border border-slate-200 text-slate-600 font-medium rounded-lg px-3 py-1.5 text-xs focus:outline-none cursor-not-allowed"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                >Deskripsi Aktivitas</label
+              >
+              <input
+                type="text"
+                id="form-deskripsi"
+                required
+                placeholder="Contoh: Perbaikan Ganti Vanbelt"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                  >Kategori Aktivitas</label
+                >
+                <select
+                  id="form-kategori"
+                  required
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="Rutin">Rutin</option>
+                  <option value="Perbaikan">Perbaikan</option>
+                  <option value="Penggantian">Penggantian</option>
+                </select>
+              </div>
+              <div>
+                <label
+                  class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                  >Nama Pelapor</label
+                >
+                <input
+                  type="text"
+                  id="form-pelapor"
+                  required
+                  value="Riyande"
+                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+
+            <!-- BAGIAN YANG DIREVISI MENJADI INPUT FOTO -->
+            <div>
+              <label
+                class="block text-xs font-bold text-slate-600 uppercase mb-1.5"
+                >Foto Kendala</label
+              >
+              <!-- Menggunakan type="file" untuk foto dan accept="image/*" -->
+              <input
+                type="file"
+                id="form-foto-kendala"
+                accept="image/*"
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 file:mr-3 file:py-2.5 file:px-4 file:border-0 file:rounded-l-xl file:text-xs file:font-bold file:bg-blue-100 file:text-blue-700 hover:file:bg-blue-200 cursor-pointer"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-blue-500/20 hover:from-blue-700 hover:to-indigo-700 transition-all mt-2 active:scale-[0.99]"
+            >
+              Simpan Laporan (Sampai Foto Kendala)
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PREMIUM APP BOTTOM NAVIGATION BAR -->
+      <div
+        class="absolute bottom-0 w-full bg-white/95 backdrop-blur-md border-t border-slate-100 px-2 py-2.5 flex justify-between items-center text-slate-400 z-40 shadow-[0_-4px_16px_rgba(0,0,0,0.02)] overflow-x-auto no-scrollbar"
+      >
+        <button
+          onclick="switchTab('home')"
+          id="nav-home"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] text-blue-600 font-semibold transition-all"
+        >
+          <i class="fa-solid fa-house text-lg"></i>
+          <span class="text-[9px]">Home</span>
+        </button>
+        <button
+          onclick="switchTab('activity')"
+          id="nav-activity"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] transition-all"
+        >
+          <i class="fa-solid fa-clipboard-check text-lg"></i>
+          <span class="text-[9px]">Activity</span>
+        </button>
+        <button
+          onclick="switchTab('aset')"
+          id="nav-aset"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] transition-all"
+        >
+          <i class="fa-solid fa-boxes-stacked text-lg"></i>
+          <span class="text-[9px]">Aset</span>
+        </button>
+
+        <!-- MIDDLE FLOATING ACTION BUTTON (+) -->
+        <div class="flex justify-center relative -top-5 mx-1 shrink-0">
+          <button
+            onclick="toggleModal(true)"
+            class="w-13 h-13 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full text-white text-xl shadow-lg shadow-blue-500/40 flex items-center justify-center hover:scale-105 active:scale-95 transition-all border-[5px] border-white"
+          >
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+
+        <button
+          onclick="switchTab('teknisi')"
+          id="nav-teknisi"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] transition-all"
+        >
+          <i class="fa-solid fa-user-gear text-lg"></i>
+          <span class="text-[9px]">Teknisi</span>
+        </button>
+        <button
+          onclick="switchTab('needfu')"
+          id="nav-needfu"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] transition-all relative"
+        >
+          <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+          <span class="text-[9px]">Need FU</span>
+        </button>
+        <button
+          onclick="switchTab('riwayat')"
+          id="nav-riwayat"
+          class="nav-btn flex flex-col items-center gap-1 min-w-[45px] transition-all"
+        >
+          <i class="fa-solid fa-clock-rotate-left text-lg"></i>
+          <span class="text-[9px]">Riwayat</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CORE LOGIC JAVASCRIPT SYSTEM -->
+    <script>
+      // LINK APPS SCRIPT ANDA
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbwzaNjdj3qSgWWpDNq1Use28CGZxhzYwcOAvqDFilQRE4c89ImKdCVdr_UiAE2soHXt/exec";
+
+      // State Data
+      let assets = [];
+      let activities = [
+        {
+          tanggal: "2026-06-01",
+          idAsset: "AC-01",
+          namaAsset: "AC Split 1.5PK",
+          lokasiAsset: "Lobby",
+          deskripsi: "Cuci Berkala",
+          status: "Selesai",
+          harga: 358000,
+        },
+        {
+          tanggal: "2026-06-05",
+          idAsset: "PC-GMS",
+          namaAsset: "PC Server Gemini",
+          lokasiAsset: "Server Room",
+          deskripsi: "Ganti Thermal Paste",
+          status: "Selesai",
+          harga: 350000,
+        },
+      ];
+      let needFU = [
+        {
+          idAsset: "PMP-FW",
+          namaAsset: "Pompa Pemadam",
+          lokasiAsset: "Basemen",
+          deskripsi: "Ganti Seal Pompa Berisik",
+          item: "Seal Kit",
+          qty: 1,
+          harga: 75000,
+          status: "Pending",
+        },
+      ];
+
+      // Helpers
+      function formatIDR(number) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          minimumFractionDigits: 0,
+        })
+          .format(number)
+          .replace("Rp", "Rp ");
+      }
+
+      // --- FETCH ASET LOGIC ---
+      async function fetchAssetsFromSheet() {
+        const select = document.getElementById("form-asset-select");
+        select.innerHTML =
+          '<option value="" disabled selected>-- ⏳ Sedang Menarik Data Aset... --</option>';
+
+        try {
+          const response = await fetch(scriptURL + "?action=getAssets");
+          if (!response.ok) throw new Error("Gagal menghubungi server Google.");
+          const data = await response.json();
+          if (data.error) throw new Error(data.error);
+
+          assets = data;
+          populateAssetDropdown();
+        } catch (error) {
+          console.error("Gagal menarik aset:", error);
+          select.innerHTML =
+            '<option value="" disabled selected>-- ❌ Gagal Muat Data! Cek Link Apps Script --</option>';
+        }
+      }
+
+      function populateAssetDropdown() {
+        const select = document.getElementById("form-asset-select");
+        select.innerHTML =
+          '<option value="" disabled selected>-- Pilih Aset Dari List --</option>';
+        assets.forEach((asset) => {
+          const opt = document.createElement("option");
+          opt.value = asset.id;
+          opt.innerText = `${asset.nama} [${asset.id}]`;
+          select.appendChild(opt);
+        });
+      }
+
+      function handleAssetSelectChange() {
+        const selectedID = document.getElementById("form-asset-select").value;
+        const assetFound = assets.find((a) => a.id === selectedID);
+        if (assetFound) {
+          document.getElementById("form-id-asset").value = assetFound.id;
+          document.getElementById("form-nama-asset").value = assetFound.nama;
+          document.getElementById("form-lokasi-asset").value =
+            assetFound.lokasi;
+        }
+      }
+
+      // --- FORM SUBMIT LOGIC ---
+      async function handleFormSubmit(e) {
+        e.preventDefault();
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerHTML =
+          '<i class="fa-solid fa-spinner fa-spin mr-2"></i>Menyimpan...';
+        submitBtn.disabled = true;
+
+        // Merapikan format datetime-local (2026-06-08T14:30 -> 2026-06-08 14:30)
+        const rawDate = document.getElementById("form-date").value;
+        const formattedDate = rawDate.replace("T", " ");
+
+        // Membuat struktur data JSON Object
+        const payload = {
+          tanggal: formattedDate,
+          idAsset: document.getElementById("form-id-asset").value,
+          namaAsset: document.getElementById("form-nama-asset").value,
+          lokasiAsset: document.getElementById("form-lokasi-asset").value,
+          deskripsi: document.getElementById("form-deskripsi").value,
+          kategori: document.getElementById("form-kategori").value,
+          pelapor: document.getElementById("form-pelapor").value,
+          fileBase64: "",
+          mimeType: "",
+          fileName: "",
+        };
+
+        const fileInput = document.getElementById("form-foto-kendala");
+
+        // Fungsi pengiriman utama yang sudah dibuat KEBAL CORS
+        const sendJsonData = async () => {
+          try {
+            const response = await fetch(scriptURL, {
+              method: "POST",
+              // Memaksa browser menganggap ini "Simple Request" agar tidak kena blokir CORS
+              headers: {
+                "Content-Type": "text/plain;charset=utf-8",
+              },
+              body: JSON.stringify(payload),
+            });
+
+            // Kita baca responsnya sebagai teks dulu untuk menghindari error parsing
+            const textResult = await response.text();
+            console.log("Respon Server:", textResult); // Membantu jika ada error lagi
+
+            // Ubah teks respons menjadi JSON
+            const result = JSON.parse(textResult);
+
+            if (result.error) throw new Error(result.error);
+
+            alert("Sukses! Data laporan dan Foto berhasil tersimpan.");
+
+            activities.unshift({
+              idAsset: payload.idAsset,
+              lokasiAsset: payload.lokasiAsset,
+              deskripsi: payload.deskripsi,
+              harga: 0,
+              status: "Menunggu",
+            });
+            renderHome();
+
+            document.getElementById("activity-form").reset();
+            toggleModal(false);
+            switchTab("home");
+          } catch (error) {
+            alert(
+              "Terjadi Kesalahan: Pastikan link Apps Script benar dan akses publik.\nDetail: " +
+                error.message,
+            );
+            console.error("Error Detail:", error);
+          } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+          }
+        };
+
+        // Jika user memilih foto, konversi ke Base64 terlebih dahulu
+        if (fileInput.files.length > 0) {
+          const file = fileInput.files[0];
+          const reader = new FileReader();
+          reader.onload = async function (event) {
+            payload.fileBase64 = event.target.result.split(",")[1];
+            payload.fileName = file.name;
+            payload.mimeType = file.type;
+            await sendJsonData();
+          };
+          reader.readAsDataURL(file);
+        } else {
+          await sendJsonData();
+        }
+      }
+
+      // --- UI & TAB RENDER LOGIC ---
+      function switchTab(tabId) {
+        document
+          .querySelectorAll(".tab-view")
+          .forEach((view) => view.classList.add("hidden"));
+        document.getElementById(`view-${tabId}`).classList.remove("hidden");
+
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((btn) =>
+            btn.classList.remove("text-blue-600", "font-semibold"),
+          );
+        document
+          .getElementById(`nav-${tabId}`)
+          .classList.add("text-blue-600", "font-semibold");
+
+        if (tabId === "home") renderHome();
+        if (tabId === "aset") renderAset();
+        if (tabId === "needfu") renderNeedFU();
+      }
+
+      function toggleModal(show) {
+        const modal = document.getElementById("add-modal");
+        if (show) {
+          // Auto-set tanggal dan jam saat ini ke input form
+          const now = new Date();
+          now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+          document.getElementById("form-date").value = now
+            .toISOString()
+            .slice(0, 16);
+
+          fetchAssetsFromSheet();
+          modal.classList.remove("hidden");
+        } else {
+          modal.classList.add("hidden");
+          document.getElementById("activity-form").reset();
+        }
+      }
+
+      function renderHome() {
+        const listContainer = document.getElementById("home-activity-list");
+        listContainer.innerHTML = "";
+        let totalCost = activities.reduce(
+          (acc, curr) => acc + (curr.harga || 0),
+          0,
+        );
+        document.getElementById("home-total-rekap").innerText =
+          formatIDR(totalCost);
+
+        activities.forEach((act) => {
+          const div = document.createElement("div");
+          div.className =
+            "flex items-center justify-between p-4 hover:bg-slate-50 transition-all";
+          div.innerHTML = `
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-xl flex items-center justify-center text-base bg-slate-100 text-slate-500 shadow-sm"><i class="fa-solid fa-clipboard-list"></i></div>
+                        <div>
+                            <p class="font-bold text-slate-800 text-sm mb-0.5">${act.deskripsi}</p>
+                            <p class="text-xs text-slate-400 font-medium">${act.idAsset} • ${act.lokasiAsset}</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold text-slate-800 text-sm mb-0.5">${formatIDR(act.harga)}</p>
+                        <span class="inline-block px-2 py-0.5 text-[10px] font-bold rounded-md ${act.status === "Selesai" ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}">${act.status}</span>
+                    </div>
+                `;
+          listContainer.appendChild(div);
+        });
+      }
+
+      function renderAset() {
+        const container = document.getElementById("aset-table-list");
+        container.innerHTML = "";
+        assets.forEach((asset) => {
+          const row = document.createElement("div");
+          row.className =
+            "p-3.5 grid grid-cols-12 gap-1 items-center hover:bg-slate-50/80 transition-all";
+          row.innerHTML = `<span class="col-span-3 font-bold text-blue-600 text-xs">${asset.id}</span><span class="col-span-5 font-semibold text-slate-700">${asset.nama}</span><span class="col-span-4 text-slate-500 font-medium">${asset.lokasi}</span>`;
+          container.appendChild(row);
+        });
+      }
+
+      function renderNeedFU() {
+        const container = document.getElementById("fu-card-list");
+        container.innerHTML = "";
+        needFU.forEach((item) => {
+          const card = document.createElement("div");
+          card.className =
+            "bg-white p-4 rounded-2xl shadow-sm border border-slate-100 flex flex-col gap-3 relative overflow-hidden";
+          card.innerHTML = `
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 text-base shadow-sm shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 text-sm leading-tight mb-1">${item.deskripsi}</h4>
+                            <p class="text-xs text-slate-500 font-semibold">${item.idAsset}</p>
+                        </div>
+                    </div>
+                `;
+          container.appendChild(card);
+        });
+      }
+
+      // Initialize App UI
+      window.onload = function () {
+        renderHome();
+        renderAset();
+        renderNeedFU();
+      };
+    </script>
+  </body>
+</html>
